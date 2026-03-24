@@ -4,6 +4,7 @@ import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaVolumeUp } from 'react-icons/fa';
 import { AuthContext } from '../context/AuthContext';
+import { API_URL } from '../config';
 
 export default function TakeQuiz() {
   const { id } = useParams();
@@ -21,7 +22,7 @@ export default function TakeQuiz() {
   useEffect(() => {
     const fetchQuiz = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/quizzes/${id}`);
+        const res = await axios.get(`${API_URL}/quizzes/${id}`);
         setQuiz(res.data);
         setTimeLeft(res.data.questions.length * 30); // 30 seconds per question
       } catch (err) {
@@ -67,7 +68,7 @@ export default function TakeQuiz() {
 
   const handleSubmit = async () => {
     try {
-      const res = await axios.post(`http://localhost:5000/api/results/submit/${id}`, {
+      const res = await axios.post(`${API_URL}/results/submit/${id}`, {
         guestName: user ? undefined : guestName,
         answers
       });

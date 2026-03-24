@@ -4,6 +4,7 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { FaHome, FaArrowLeft, FaMedal } from 'react-icons/fa';
 import { AuthContext } from '../context/AuthContext';
+import { API_URL } from '../config';
 
 export default function QuizResponses() {
   const { id } = useParams();
@@ -18,8 +19,8 @@ export default function QuizResponses() {
     const fetchResponses = async () => {
       try {
         const [resResults, resQuiz] = await Promise.all([
-          axios.get(`http://127.0.0.1:5000/api/results/quiz/${id}`),
-          axios.get(`http://127.0.0.1:5000/api/quizzes/${id}`)
+          axios.get(`${API_URL}/results/quiz/${id}`),
+          axios.get(`${API_URL}/quizzes/${id}`)
         ]);
         setResults(resResults.data);
         setQuizName(resQuiz.data.title);

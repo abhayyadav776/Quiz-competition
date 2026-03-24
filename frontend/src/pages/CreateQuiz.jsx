@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaPlus, FaTrash, FaCheck } from 'react-icons/fa';
+import { API_URL } from '../config';
 
 export default function CreateQuiz() {
   const [title, setTitle] = useState('');
@@ -39,7 +40,7 @@ export default function CreateQuiz() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://127.0.0.1:5000/api/quizzes', {
+      const res = await axios.post(`${API_URL}/quizzes`, {
         title, description, subject, questions
       });
       setCreatedQuizId(res.data._id);

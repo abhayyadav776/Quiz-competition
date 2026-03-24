@@ -4,6 +4,7 @@ import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaPlus, FaTrash, FaShareAlt, FaChartBar } from 'react-icons/fa';
+import { API_URL } from '../config';
 
 export default function Dashboard() {
   const { user } = useContext(AuthContext);
@@ -16,7 +17,7 @@ export default function Dashboard() {
 
   const fetchMyQuizzes = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/quizzes/me');
+      const res = await axios.get(`${API_URL}/quizzes/me`);
       setQuizzes(res.data);
     } catch (err) {
       console.error(err);
@@ -27,7 +28,7 @@ export default function Dashboard() {
   const deleteQuiz = async (id) => {
     if (window.confirm('Are you sure you want to delete this quiz?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/quizzes/${id}`);
+        await axios.delete(`${API_URL}/quizzes/${id}`);
         setQuizzes(quizzes.filter(q => q._id !== id));
       } catch (err) {
         console.error(err);
